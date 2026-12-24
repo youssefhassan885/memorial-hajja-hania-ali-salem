@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المرحومة الحاجة هنية علي سالم - موقع تذكاري</title>
+  <!-- Tailwind + FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* تصميم احترافي فاخر مع لمسات ذهبية وناعمة */
+    body {
+      background: #0a1814;
+      color: #e6f2ec;
+      font-family: 'Segoe UI', 'Amiri', 'Tahoma', sans-serif;
+    }
+    .premium-glass {
+      background: rgba(18, 40, 34, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 177, 124, 0.25);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,215,150,0.1);
+      border-radius: 32px;
+    }
+    .gold-text {
+      color: #d4b17c;
+      text-shadow: 0 0 12px rgba(212, 177, 124, 0.3);
+    }
+    .gold-border {
+      border-color: #d4b17c;
+    }
+    .btn-premium {
+      background: linear-gradient(145deg, #1a4233, #0f2e24);
+      border: 1px solid #3d7a5c;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .btn-premium:hover {
+      background: linear-gradient(145deg, #265a47, #1a3f30);
+      border-color: #d4b17c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+    .btn-gold {
+      background: linear-gradient(145deg, #b8945a, #a07944);
+      border: none;
+      color: #0a1814;
+      font-weight: 600;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(145deg, #c9a46a, #b0884a);
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(212, 177, 124, 0.4);
+    }
+    .zekr-card {
+      background: linear-gradient(135deg, #14332a, #0f2a21);
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border-right: 6px solid #a78b5a;
+      transition: 0.2s;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .zekr-card:hover {
+      background: linear-gradient(135deg, #1e4d3b, #143a2d);
+      border-right-color: #dbbd86;
+      transform: translateX(-4px);
+    }
+    .zekr-card.completed {
+      opacity: 0.5;
+      border-right-color: #5a7a6a;
+      filter: grayscale(0.4);
+      pointer-events: none;
+    }
+    .hijri-badge {
+      background: linear-gradient(135deg, #1e4034, #0f2b21);
+      border: 1px solid #5c8b70;
+      padding: 6px 24px;
+      border-radius: 60px;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .footer-lux {
+      border-top: 1px solid rgba(212, 177, 124, 0.2);
+      background: linear-gradient(180deg, #0c1f19, #06120e);
+    }
+    .counter-glow {
+      background: radial-gradient(circle at 30% 30%, #1d4f3d, #0f2a21);
+      border: 1px solid #3a755a;
+      border-radius: 30px;
+      padding: 12px;
+    }
+    .tab-premium {
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      transition: 0.2s;
+      background: #12322a;
+      color: #aacfc0;
+      border: 1px solid transparent;
+    }
+    .tab-premium.active {
+      background: #2a6049;
+      color: #f7fcf9;
+      border-color: #d4b17c;
+      box-shadow: 0 0 20px rgba(212, 177, 124, 0.15);
+    }
+    .share-btn-lux {
+      background: linear-gradient(145deg, #1d4d3c, #12382b);
+      border: 1px solid #4d7a61;
+      border-radius: 60px;
+      padding: 10px 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+    }
+    .share-btn-lux:hover {
+      background: linear-gradient(145deg, #2a6049, #1a4636);
+      border-color: #d4b17c;
+      transform: translateY(-2px);
+    }
+    /* تزيين السكرول */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f2a21; }
+    ::-webkit-scrollbar-thumb { background: #5c8b70; border-radius: 20px; }
+    /* أنيميشن خفيف */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeSlide 0.4s ease forwards;
+    }
+    /* بطاقة المصحف */
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .surah-item {
+      background: #0f2a21;
+      border: 1px solid #2f5c47;
+      border-radius: 16px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      cursor: pointer;
+      color: #bedbcb;
+    }
+    .surah-item:hover {
+      background: #1a4233;
+      border-color: #d4b17c;
+      transform: scale(1.03);
+    }
+    .surah-item.active {
+      background: #2a6049;
+      border-color: #d4b17c;
+      color: white;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-6">
+
+<div class="max-w-6xl mx-auto space-y-6">
+
+  <!-- هيدر فخم مع تاريخ الهجري وتاريخ الوفاة -->
+  <header class="premium-glass p-5 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold gold-text">المرحومة <span class="text-white">الحاجة هنية علي سالم</span></h1>
+      <p class="text-sm text-[#b6d5c4] mt-1 flex items-center gap-2"><i class="fas fa-rose text-rose-300/70"></i> نسألكم الفاتحة والدعاء <i class="fas fa-rose text-rose-300/70"></i></p>
+      <p class="text-xs text-[#7ba386] mt-1"><i class="fas fa-calendar-alt ml-1 gold-text"></i> تاريخ الوفاة: ١٢ ذو القعدة ١٤٤٧ هـ (٣٠ مايو ٢٠٢٦م)</p>
+    </div>
+    <div class="flex items-center gap-4 flex-wrap">
+      <div class="hijri-badge text-[#d4b17c]"><i class="fas fa-calendar-alt ml-2"></i> <span id="hijriDate">الخميس ١٢ ذو القعدة ١٤٤٧ هـ</span></div>
+      <span class="text-xs bg-[#1e3f32] px-5 py-2 rounded-full border border-[#3f6b58] shadow-inner"><i class="far fa-gem ml-1 gold-text"></i> مؤسس الموقع: يوسف حسن</span>
+    </div>
+  </header>
+
+  <!-- المصحف الشامل بتصميم احترافي مع شبكة سور -->
+  <section class="premium-glass p-5">
+    <h2 class="text-2xl font-bold gold-text flex items-center gap-3"><i class="fas fa-quran text-3xl"></i> المصحف الشامل</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+      <div class="md:col-span-2">
+        <label class="text-sm text-[#bedbcb]"><i class="fas fa-list-ul ml-1"></i> اختر سورة من الشبكة:</label>
+        <div id="surahGrid" class="surah-grid mt-2">
+          <!-- سيتم تعبئتها بواسطة js -->
+        </div>
+        <!-- مشغل الصوت -->
+        <div class="mt-3 flex flex-wrap items-center gap-3 bg-[#102b22] p-3 rounded-3xl border border-[#2f5c47]">
+          <i class="fas fa-headphones text-2xl gold-text"></i>
+          <audio id="audioPlayer" controls class="w-full md:flex-1 rounded-xl h-10" style="background: #123f30; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));">
+            <source id="audioSource" src="https://server8.mp3quran.net/afs/002.mp3" type="audio/mpeg">
+          </audio>
+          <span class="text-xs bg-[#0d2921] px-3 py-1 rounded-full border border-[#3f6b58]"><i class="fas fa-microphone-alt ml-1 gold-text"></i> مشاري العفاسي</span>
+        </div>
+        <div class="mt-3 text-sm bg-[#0f2a21] p-3 rounded-2xl border border-[#3f6b58] flex items-center gap-3">
+          <i class="fas fa-book-open gold-text text-xl"></i>
+          <span>قراءة: <span id="surahNameDisplay" class="text-[#d4b17c] font-semibold">البقرة</span></span>
+          <span class="text-[#7ba386] text-[10px]">برواية حفص</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center bg-gradient-to-br from-[#12322a] to-[#0a1f19] rounded-3xl p-4 border border-[#3d7057]">
+        <div class="text-center">
+          <i class="fas fa-mosque text-7xl gold-text opacity-60"></i>
+          <p class="text-xs text-[#b6d5c4] mt-2">مصحف المدينة النبوية</p>
+          <p class="text-[10px] text-[#7ba386]">٣٠ جزءاً</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- عدادات احترافية (تسبيح + صلاة النبي) -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="premium-glass p-5">
+      <h3 class="text-xl font-bold gold-text flex items-center gap-2"><i class="fas fa-chevron-circle-left"></i> المسبحة الإلكترونية</h3>
+      <div class="grid grid-cols-3 gap-3 mt-3">
+        <div class="counter-glow text-center"><p class="text-sm text-[#b6d5c4]">سبحان الله</p><span id="countSubhan" class="text-3xl font-bold text-white">0</span></div>
+        <div class="counter-glow text-center"><p class="text-sm text-[#b6d5c4]">الحمد لله</p><span id="countHamd" class="text-3xl font-bold text-white">0</span></div>
+        <div class="counter-glow text-center"><p class="text-sm text-[#b6d5c4]">الله أكبر</p><span id="countAllah" class="text-3xl font-bold text-white">0</span></div>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-4">
+        <button onclick="incrementCounter('subhan')" class="btn-premium px-6 py-2 rounded-full"><i class="fas fa-plus ml-1"></i>سبحان</button>
+        <button onclick="incrementCounter('hamd')" class="btn-premium px-6 py-2 rounded-full"><i class="fas fa-plus ml-1"></i>الحمد</button>
+        <button onclick="incrementCounter('allah')" class="btn-premium px-6 py-2 rounded-full"><i class="fas fa-plus ml-1"></i>أكبر</button>
+        <button onclick="resetCounters()" class="btn-premium px-6 py-2 rounded-full bg-[#4a2e2e] border-[#8f5a5a]"><i class="fas fa-undo-alt ml-1"></i>إعادة</button>
+      </div>
+      <p class="text-[10px] text-[#9bb7a8] mt-2"><i class="fas fa-database ml-1 gold-text"></i> حفظ تلقائي في المتصفح</p>
+    </div>
+
+    <div class="premium-glass p-5 border-t-4 border-[#d4b17c]">
+      <h3 class="text-xl font-bold gold-text flex items-center gap-2"><i class="fas fa-ribbon"></i> الصلاة على النبي ﷺ</h3>
+      <div class="bg-gradient-to-br from-[#1d3f35] to-[#12322a] rounded-3xl p-5 text-center border border-[#5c8b70] shadow-xl">
+        <p class="text-xl text-[#f0e3c6] font-semibold">اللهم صل وسلم على نبينا محمد</p>
+        <span id="salawatCount" class="text-6xl font-bold text-white block my-4 gold-text" style="text-shadow:0 0 30px rgba(212,177,124,0.3);">0</span>
+        <div class="flex justify-center gap-6">
+          <button onclick="incrementSalawat()" class="btn-gold px-10 py-3 rounded-full text-xl"><i class="fas fa-hand-sparkles ml-2"></i> صلِّ</button>
+          <button onclick="resetSalawat()" class="btn-premium px-6 py-3 rounded-full bg-[#4a2e2e] border-[#8f5a5a]"><i class="fas fa-undo-alt"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأذكار اليومية (فاخرة) -->
+  <section class="premium-glass p-5">
+    <h3 class="text-2xl font-bold gold-text flex items-center gap-3"><i class="fas fa-star-and-crescent"></i> الأذكار اليومية</h3>
+    <div class="flex gap-3 mt-3">
+      <button id="tabMorning" class="tab-premium active" onclick="switchZekrTab('morning')">أذكار الصباح</button>
+      <button id="tabEvening" class="tab-premium" onclick="switchZekrTab('evening')">أذكار المساء</button>
+    </div>
+    <div id="zekrContainer" class="mt-4 space-y-2 fade-in">
+      <!-- يتم تعبئته بواسطة js -->
+    </div>
+  </section>
+
+  <!-- شارك الأجر + فوتر احترافي -->
+  <div class="premium-glass p-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex gap-3">
+      <a id="whatsappShare" href="#" target="_blank" class="share-btn-lux"><i class="fab fa-whatsapp text-2xl text-green-300"></i> واتساب</a>
+      <a id="facebookShare" href="#" target="_blank" class="share-btn-lux"><i class="fab fa-facebook text-2xl text-blue-300"></i> فيسبوك</a>
+    </div>
+    <div class="text-sm text-[#b6d5c4]"><i class="fas fa-share-alt ml-2 gold-text"></i> شارك الأجر وادعُ لها بالرحمة</div>
+  </div>
+
+  <!-- فوتر فخم -->
+  <footer class="footer-lux rounded-3xl p-5 text-center text-sm text-[#bfdbcf] shadow-inner">
+    <p class="text-lg"><span class="gold-text font-bold">مؤسس الموقع: يوسف حسن</span> <span class="mx-3 text-[#5c8b70]">|</span> نسألكم الدعاء بالرحمة والمغفرة للحاجة هنية علي سالم</p>
+    <p class="text-[10px] mt-2 text-[#7ba386]"><i class="far fa-clock ml-1"></i> صدقة جارية — اللهم اجعلها في ميزان حسناتها</p>
+    <div class="mt-3 hijri-badge inline-block text-xs"><i class="fas fa-calendar-alt ml-1 gold-text"></i> <span id="hijriFooter">الخميس ١٢ ذو القعدة ١٤٤٧ هـ</span></div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    // ------------------- 1. التاريخ الهجري (ثابت: 12 ذو القعدة 1447) --------------------
+    const hijriDateStr = "الخميس ١٢ ذو القعدة ١٤٤٧ هـ";
+    document.getElementById('hijriDate').textContent = hijriDateStr;
+    document.getElementById('hijriFooter').textContent = hijriDateStr;
+
+    // ------------------- 2. المصحف الشامل (شبكة سور) --------------------
+    const surahList = [
+      { id: '001', name: 'الفاتحة' }, { id: '002', name: 'البقرة' }, { id: '003', name: 'آل عمران' },
+      { id: '004', name: 'النساء' }, { id: '005', name: 'المائدة' }, { id: '006', name: 'الأنعام' },
+      { id: '007', name: 'الأعراف' }, { id: '008', name: 'الأنفال' }, { id: '009', name: 'التوبة' },
+      { id: '010', name: 'يونس' }, { id: '011', name: 'هود' }, { id: '012', name: 'يوسف' },
+      { id: '013', name: 'الرعد' }, { id: '014', name: 'إبراهيم' }, { id: '015', name: 'الحجر' },
+      { id: '016', name: 'النحل' }, { id: '017', name: 'الإسراء' }, { id: '018', name: 'الكهف' },
+      { id: '019', name: 'مريم' }, { id: '020', name: 'طه' }, { id: '021', name: 'الأنبياء' },
+      { id: '022', name: 'الحج' }, { id: '023', name: 'المؤمنون' }, { id: '024', name: 'النور' },
+      { id: '025', name: 'الفرقان' }, { id: '026', name: 'الشعراء' }, { id: '027', name: 'النمل' },
+      { id: '028', name: 'القصص' }, { id: '029', name: 'العنكبوت' }, { id: '030', name: 'الروم' },
+      { id: '031', name: 'لقمان' }, { id: '032', name: 'السجدة' }, { id: '033', name: 'الأحزاب' },
+      { id: '034', name: 'سبأ' }, { id: '035', name: 'فاطر' }, { id: '036', name: 'يس' },
+      { id: '037', name: 'الصافات' }, { id: '038', name: 'ص' }, { id: '039', name: 'الزمر' },
+      { id: '040', name: 'غافر' }, { id: '041', name: 'فصلت' }, { id: '042', name: 'الشورى' },
+      { id: '043', name: 'الزخرف' }, { id: '044', name: 'الدخان' }, { id: '045', name: 'الجاثية' },
+      { id: '046', name: 'الأحقاف' }, { id: '047', name: 'محمد' }, { id: '048', name: 'الفتح' },
+      { id: '049', name: 'الحجرات' }, { id: '050', name: 'ق' }, { id: '051', name: 'الذاريات' },
+      { id: '052', name: 'الطور' }, { id: '053', name: 'النجم' }, { id: '054', name: 'القمر' },
+      { id: '055', name: 'الرحمن' }, { id: '056', name: 'الواقعة' }, { id: '057', name: 'الحديد' },
+      { id: '058', name: 'المجادلة' }, { id: '059', name: 'الحشر' }, { id: '060', name: 'الممتحنة' },
+      { id: '061', name: 'الصف' }, { id: '062', name: 'الجمعة' }, { id: '063', name: 'المنافقون' },
+      { id: '064', name: 'التغابن' }, { id: '065', name: 'الطلاق' }, { id: '066', name: 'التحريم' },
+      { id: '067', name: 'الملك' }, { id: '068', name: 'القلم' }, { id: '069', name: 'الحاقة' },
+      { id: '070', name: 'المعارج' }, { id: '071', name: 'نوح' }, { id: '072', name: 'الجن' },
+      { id: '073', name: 'المزمل' }, { id: '074', name: 'المدثر' }, { id: '075', name: 'القيامة' },
+      { id: '076', name: 'الإنسان' }, { id: '077', name: 'المرسلات' }, { id: '078', name: 'النبأ' },
+      { id: '079', name: 'النازعات' }, { id: '080', name: 'عبس' }, { id: '081', name: 'التكوير' },
+      { id: '082', name: 'الإنفطار' }, { id: '083', name: 'المطففين' }, { id: '084', name: 'الإنشقاق' },
+      { id: '085', name: 'البروج' }, { id: '086', name: 'الطارق' }, { id: '087', name: 'الأعلى' },
+      { id: '088', name: 'الغاشية' }, { id: '089', name: 'الفجر' }, { id: '090', name: 'البلد' },
+      { id: '091', name: 'الشمس' }, { id: '092', name: 'الليل' }, { id: '093', name: 'الضحى' },
+      { id: '094', name: 'الشرح' }, { id: '095', name: 'التين' }, { id: '096', name: 'العلق' },
+      { id: '097', name: 'القدر' }, { id: '098', name: 'البينة' }, { id: '099', name: 'الزلزلة' },
+      { id: '100', name: 'العاديات' }, { id: '101', name: 'القارعة' }, { id: '102', name: 'التكاثر' },
+      { id: '103', name: 'العصر' }, { id: '104', name: 'الهمزة' }, { id: '105', name: 'الفيل' },
+      { id: '106', name: 'قريش' }, { id: '107', name: 'الماعون' }, { id: '108', name: 'الكوثر' },
+      { id: '109', name: 'الكافرون' }, { id: '110', name: 'النصر' }, { id: '111', name: 'المسد' },
+      { id: '112', name: 'الإخلاص' }, { id: '113', name: 'الفلق' }, { id: '114', name: 'الناس' }
+    ];
+
+    const grid = document.getElementById('surahGrid');
+    let activeSurah = '002';
+    surahList.forEach(s => {
+      const div = document.createElement('div');
+      div.className = `surah-item ${s.id === activeSurah ? 'active' : ''}`;
+      div.textContent = s.name;
+      div.dataset.id = s.id;
+      div.addEventListener('click', function() {
+        document.querySelectorAll('.surah-item').forEach(el => el.classList.remove('active'));
+        this.classList.add('active');
+        const id = this.dataset.id;
+        activeSurah = id;
+        audioSource.src = `https://server8.mp3quran.net/afs/${id}.mp3`;
+        audioPlayer.load();
+        surahNameDisplay.textContent = this.textContent;
+        // تشغيل تلقائي
+        audioPlayer.play().catch(()=>{});
+      });
+      grid.appendChild(div);
+    });
+
+    const audioSource = document.getElementById('audioSource');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const surahNameDisplay = document.getElementById('surahNameDisplay');
+    // تعيين السورة الافتراضية (البقرة)
+    audioSource.src = 'https://server8.mp3quran.net/afs/002.mp3';
+    audioPlayer.load();
+
+    // ------------------- 3. Counters (tasbeeh + localStorage) --------------------
+    const counters = { subhan: 0, hamd: 0, allah: 0 };
+    function loadCounters() {
+      try {
+        const saved = localStorage.getItem('tasbeehCounts');
+        if (saved) { const parsed = JSON.parse(saved); Object.assign(counters, parsed); }
+      } catch(_) {}
+      document.getElementById('countSubhan').textContent = counters.subhan;
+      document.getElementById('countHamd').textContent = counters.hamd;
+      document.getElementById('countAllah').textContent = counters.allah;
+    }
+    function saveCounters() {
+      localStorage.setItem('tasbeehCounts', JSON.stringify(counters));
+    }
+    window.incrementCounter = function(type) {
+      if (type === 'subhan') counters.subhan++;
+      else if (type === 'hamd') counters.hamd++;
+      else if (type === 'allah') counters.allah++;
+      document.getElementById('countSubhan').textContent = counters.subhan;
+      document.getElementById('countHamd').textContent = counters.hamd;
+      document.getElementById('countAllah').textContent = counters.allah;
+      saveCounters();
+    };
+    window.resetCounters = function() {
+      counters.subhan = 0; counters.hamd = 0; counters.allah = 0;
+      document.getElementById('countSubhan').textContent = 0;
+      document.getElementById('countHamd').textContent = 0;
+      document.getElementById('countAllah').textContent = 0;
+      saveCounters();
+    };
+    loadCounters();
+
+    // صلاة النبي
+    let salawat = parseInt(localStorage.getItem('salawatCount')) || 0;
+    document.getElementById('salawatCount').textContent = salawat;
+    window.incrementSalawat = function() {
+      salawat++;
+      document.getElementById('salawatCount').textContent = salawat;
+      localStorage.setItem('salawatCount', salawat);
+    };
+    window.resetSalawat = function() {
+      salawat = 0;
+      document.getElementById('salawatCount').textContent = 0;
+      localStorage.setItem('salawatCount', 0);
+    };
+
+    // ------------------- 4. الأذكار اليومية (مسبحة لكل ذكر) --------------------
+    const morningZekr = [
+      { text: 'سبحان الله وبحمده', count: 100 },
+      { text: 'أستغفر الله وأتوب إليه', count: 100 },
+      { text: 'لا إله إلا الله وحده لا شريك له', count: 10 },
+      { text: 'اللهم صل وسلم على نبينا محمد', count: 10 },
+    ];
+    const eveningZekr = [
+      { text: 'أعوذ بكلمات الله التامات من شر ما خلق', count: 3 },
+      { text: 'اللهم إني أسألك العافية', count: 3 },
+      { text: 'سبحان الله وبحمده عدد خلقه', count: 3 },
+      { text: 'اللهم صل وسلم على نبينا محمد', count: 10 },
+    ];
+    let zekrData = JSON.parse(localStorage.getItem('zekrProgress')) || {};
+    let currentTab = 'morning';
+
+    function renderZekr(tab) {
+      const container = document.getElementById('zekrContainer');
+      const list = tab === 'morning' ? morningZekr : eveningZekr;
+      const keyPrefix = tab === 'morning' ? 'm' : 'e';
+      let html = '';
+      list.forEach((item, idx) => {
+        const key = keyPrefix + idx;
+        const remaining = zekrData[key] !== undefined ? zekrData[key] : item.count;
+        const completed = remaining <= 0;
+        html += `<div class="zekr-card ${completed ? 'completed' : ''}" data-key="${key}" data-original="${item.count}" data-remaining="${remaining}">
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-medium">${item.text}</span>
+            <span class="bg-[#0f2b23] px-4 py-1 rounded-full text-sm border border-[#3d7057]">${remaining} / ${item.count}</span>
+          </div>
+          <div class="text-[10px] text-[#a1bfaf] mt-1"><i class="fas fa-fingerprint ml-1 gold-text"></i> اضغط للتنقيص</div>
+        </div>`;
+      });
+      container.innerHTML = html;
+      container.querySelectorAll('.zekr-card:not(.completed)').forEach(card => {
+        card.addEventListener('click', function(e) {
+          const key = this.dataset.key;
+          let remaining = parseInt(this.dataset.remaining);
+          if (remaining > 0) {
+            remaining--;
+            this.dataset.remaining = remaining;
+            zekrData[key] = remaining;
+            localStorage.setItem('zekrProgress', JSON.stringify(zekrData));
+            const span = this.querySelector('span.bg-\\[\\#0f2b23\\]');
+            if (span) span.textContent = `${remaining} / ${this.dataset.original}`;
+            if (remaining <= 0) {
+              this.classList.add('completed');
+              this.style.pointerEvents = 'none';
+            }
+          }
+        });
+      });
+    }
+
+    window.switchZekrTab = function(tab) {
+      currentTab = tab;
+      document.getElementById('tabMorning').className = tab === 'morning' ? 'tab-premium active' : 'tab-premium';
+      document.getElementById('tabEvening').className = tab === 'evening' ? 'tab-premium active' : 'tab-premium';
+      renderZekr(tab);
+    };
+    // init morning
+    renderZekr('morning');
+
+    // ------------------- 5. مشاركة واتساب وفيسبوك --------------------
+    const shareText = encodeURIComponent('صدقة جارية عن روح الحاجة هنية علي سالم - نسألكم الدعاء لقراءتها وزيارة الموقع');
+    const url = encodeURIComponent(window.location.href);
+    document.getElementById('whatsappShare').href = `https://wa.me/?text=${shareText}%20${url}`;
+    document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${shareText}`;
+  })();
+</script>
+
+<!-- تشغيل تلقائي للمشغل عند فتح الموقع -->
+<script>
+  window.addEventListener('load', function() {
+    const audio = document.getElementById('audioPlayer');
+    if (audio) {
+      const play = () => { audio.play().catch(()=>{}); };
+      document.addEventListener('click', play, { once: true });
+      setTimeout(() => { audio.play().catch(()=>{}); }, 1500);
+    }
+  });
+</script>
+</body>
+</html>
